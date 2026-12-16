@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+
+  --brand-purple: #5b21b6;
+  --brand-purple-hover: #6d28d9;
+  --brand-purple-soft: #ede9fe;
+  --brand-navy: #0f172a;
+  --brand-navy-elevated: #1e293b;
+  --brand-gold: #c89b3c;
+  --brand-gold-soft: #fef3c7;
+
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+
+.dark {
+  --background: #070612;
+  --foreground: #f8fafc;
+  --surface: #100e20;
+  --surface-elevated: #16132b;
+  --surface-muted: #1b1734;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-subtle: rgba(168, 85, 247, 0.16);
+
+  --brand-purple: #7c3aed;
+  --brand-purple-hover: #8b5cf6;
+  --brand-purple-soft: rgba(124, 58, 237, 0.18);
+  --brand-navy: #0b0918;
+  --brand-navy-elevated: #16132b;
+  --brand-gold: #eab308;
+  --brand-gold-soft: rgba(234, 179, 8, 0.16);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-hover: var(--brand-purple-hover);
+  --color-brand-purple-soft: var(--brand-purple-soft);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-elevated: var(--brand-navy-elevated);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
 }

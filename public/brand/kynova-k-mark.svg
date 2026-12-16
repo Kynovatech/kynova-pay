@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="k-stem" x1="30" y1="22" x2="54" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="45%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+    <linearGradient id="k-arm" x1="30" y1="26" x2="96" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="55%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="k-leg" x1="44" y1="62" x2="94" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E22CE" />
+      <stop offset="50%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#581C87" />
+    </linearGradient>
+    <linearGradient id="k-gold" x1="16" y1="96" x2="96" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="45%" stop-color="#FBBF24" />
+      <stop offset="75%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left slanted stem -->
+  <path
+    d="M32 24C32 22.9 32.9 22 34 22H49.5C50.9 22 51.8 23.4 51.3 24.7L39.8 95.5C39.5 97.2 38 98.5 36.2 98.5H23.5C22 98.5 21 97.1 21.4 95.6L32 24Z"
+    fill="url(#k-stem)"
+  />
+
+  <!-- Lower faceted leg -->
+  <path
+    d="M42 64L59 56L92.5 96.2C93.4 97.3 92.6 99 91.2 99H70.8C69.5 99 68.3 98.4 67.5 97.4L42 64Z"
+    fill="url(#k-leg)"
+  />
+  <path d="M51 59.5L59 56L92.5 96.2L77 84.5L51 59.5Z" fill="#C084FC" fill-opacity="0.35" />
+
+  <!-- Upper sweeping purple arm -->
+  <path
+    d="M30.5 74.5C34.5 52.5 52.5 29.5 73.5 24.5C85.2 21.6 94.8 30.8 93.5 43.5C93.2 46.3 92.3 48.6 91.5 50C91.8 40.2 83.2 35.2 72.5 38.2C57.5 42.4 41.5 57.5 30.5 74.5Z"
+    fill="url(#k-arm)"
+  />
+
+  <!-- Golden orbital swoosh -->
+  <path
+    d="M42.5 92.5C27.2 100.8 16.5 96.5 19.2 84.5C22.5 69.8 46.5 46.5 72.2 41.2C86.5 38.2 95.5 45.2 90.5 57.5C89.2 60.7 87.2 62.8 85.8 63.8C88.5 55.2 83.5 49.8 71.5 52.2C52.5 56.4 30.8 74.2 29.5 84.5C28.8 90.2 35.2 92.8 42.5 92.5Z"
+    fill="url(#k-gold)"
+  />
+
+  <!-- 4 golden floating pixel particles -->
+  <rect x="92" y="20" width="6.5" height="6.5" rx="1.2" transform="rotate(6 92 20)" fill="#FDE047" />
+  <rect x="103" y="15" width="5" height="5" rx="1" transform="rotate(-8 103 15)" fill="#FBBF24" />
+  <rect x="103.5" y="25" width="6" height="6" rx="1.1" transform="rotate(10 103.5 25)" fill="#F59E0B" />
+  <rect x="95" y="30" width="4.5" height="4.5" rx="0.9" transform="rotate(-6 95 30)" fill="#FDE047" />
+</svg>
