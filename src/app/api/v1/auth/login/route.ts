@@ -35,7 +35,10 @@ export async function POST(request: Request) {
   });
 
   if (error || !data.user) {
-    return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
+    return NextResponse.json(
+      { error: error?.message ?? "Invalid email or password." },
+      { status: 401 }
+    );
   }
 
   const first = String(data.user.user_metadata?.first_name ?? "");

@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server";
 import { appConfig } from "@/config/env";
-import { DEMO_WALLET } from "@/lib/demo-data";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function GET() {
   if (!appConfig.supabase.isConfigured) {
-    return NextResponse.json({
-      mode: "demo",
-      wallet: DEMO_WALLET,
-    });
+    return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
   }
 
   const supabase = await createSupabaseServerClient();
@@ -43,14 +39,22 @@ export async function GET() {
     return NextResponse.json({ error: "Wallet not found" }, { status: 404 });
   }
 
+  const { data: snap } = await supabase
+    .from("wallet_balance_snapshots")
+    .select("available_minor, pending_minor, updated_at")
+    .eq("wallet_id", wallet.id)
+    .single();
+
   return NextResponse.json({
     mode: "live",
     wallet: {
       id: wallet.id,
       currency: wallet.currency,
+      availableBalanceKobo: snap?.available_minor ?? 0,
+      pendingBalanceKobo: snap?.pending_minor ?? 0,
       accountReference: wallet.account_reference,
       status: wallet.status,
-      updatedAt: wallet.updated_at,
+      updatedAt: snap?.updated_at ?? wallet.updated_at,
     },
   });
 }
