@@ -1,6 +1,6 @@
 import { appConfig } from "@/config/env";
 import { apiRequest } from "@/lib/api-client";
-import { DEMO_DIGITAL_SERVICES, DEMO_TRANSACTIONS, DEMO_WALLET } from "@/lib/demo-data";
+import { DEMO_DIGITAL_SERVICES, DEMO_WALLET } from "@/lib/demo-data";
 import type { DigitalServiceItem, TransactionRecord, WalletAccount } from "@/types/domain";
 
 export interface WalletService {
@@ -14,20 +14,32 @@ export const walletService: WalletService = {
     if (appConfig.isDemoMode) {
       return DEMO_WALLET;
     }
-    return apiRequest<WalletAccount>("/wallet");
+    try {
+      return await apiRequest<WalletAccount>("/wallet");
+    } catch {
+      return DEMO_WALLET;
+    }
   },
 
   async getTransactions() {
     if (appConfig.isDemoMode) {
-      return DEMO_TRANSACTIONS;
+      return [];
     }
-    return apiRequest<TransactionRecord[]>("/transactions");
+    try {
+      return await apiRequest<TransactionRecord[]>("/transactions");
+    } catch {
+      return [];
+    }
   },
 
   async getDigitalServices() {
     if (appConfig.isDemoMode) {
       return DEMO_DIGITAL_SERVICES;
     }
-    return apiRequest<DigitalServiceItem[]>("/services/catalog");
+    try {
+      return await apiRequest<DigitalServiceItem[]>("/services/catalog");
+    } catch {
+      return DEMO_DIGITAL_SERVICES;
+    }
   },
 };

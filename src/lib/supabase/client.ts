@@ -6,7 +6,7 @@ import type { Database } from "@/types/database.types";
 let browserClient: SupabaseClient<Database> | null = null;
 
 /**
- * Returns a singleton Supabase browser client using public anon credentials.
+ * Returns a singleton Supabase browser client using public publishable credentials.
  * Returns null if Supabase environment variables are not configured yet.
  */
 export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
@@ -17,7 +17,7 @@ export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
   if (!browserClient) {
     browserClient = createBrowserClient<Database>(
       appConfig.supabase.url,
-      appConfig.supabase.anonKey
+      appConfig.supabase.publishableKey
     );
   }
 

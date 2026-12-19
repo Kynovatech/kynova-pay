@@ -1,5 +1,7 @@
-# Payment Processing — Kynova Pay
+# Payment Processing & Transaction Lifecycle — Kynova Pay
 
-- **Idempotency:** All payment and funding requests require a client-generated `Idempotency-Key` (UUIDv4) enforced via Redis + PostgreSQL unique constraints.
-- **Webhook Verification:** Inbound PSP callbacks must pass cryptographic HMAC signature verification and timestamp checks before updating transaction state.
-- **Milestone 1 Status:** No live PSP is connected; payment forms validate input via Zod and display explicit Demo Mode notices.
+## Validated Lifecycle States
+`INITIATED` → `PENDING` → `PROCESSING` → `SUCCESSFUL` | `FAILED` | `CANCELLED`
+`SUCCESSFUL` → `REVERSED` | `REFUNDED`
+
+State transitions are validated server-side (`assertValidTransition` in TypeScript and status guards in PostgreSQL RPCs) and recorded in `financial_events`.

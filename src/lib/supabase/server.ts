@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { appConfig } from "@/config/env";
+import { appConfig, getSupabaseServerSecretKey } from "@/config/env";
 import type { Database } from "@/types/database.types";
 
 /**
@@ -15,26 +15,30 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient<Datab
 
   const cookieStore = await cookies();
 
-  return createServerClient<Database>(appConfig.supabase.url, appConfig.supabase.anonKey, {
-    cookies: {
-      getAll() {
-        return cookieStore.getAll();
+  return createServerClient<Database>(
+    appConfig.supabase.url,
+    appConfig.supabase.publishableKey,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll();
+        },
+        setAll(cookiesToSet) {
+          try {
+            cookiesToSet.forEach(({ name, value, options }) => {
+              cookieStore.set(name, value, options);
+            });
+          } catch {
+            // Called from a Server Component where cookie mutation is handled by middleware.
+          }
+        },
       },
-      setAll(cookiesToSet) {
-        try {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
-          });
-        } catch {
-          // Called from a Server Component where cookie mutation is handled by middleware.
-        }
-      },
-    },
-  });
+    }
+  );
 }
 
 /**
- * Server-only privileged Supabase client using SUPABASE_SERVICE_ROLE_KEY.
+ * Server-only privileged Supabase client using SUPABASE_SECRET_KEY.
  * NEVER import or call from browser/client components.
  */
 export function createSupabaseAdminClient(): SupabaseClient<Database> | null {
@@ -42,12 +46,12 @@ export function createSupabaseAdminClient(): SupabaseClient<Database> | null {
     throw new Error("SECURITY: createSupabaseAdminClient cannot be called in the browser.");
   }
 
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!appConfig.supabase.url || !serviceRoleKey) {
+  const secretKey = getSupabaseServerSecretKey();
+  if (!appConfig.supabase.url || !secretKey) {
     return null;
   }
 
-  return createClient<Database>(appConfig.supabase.url, serviceRoleKey, {
+  return createClient<Database>(appConfig.supabase.url, secretKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,

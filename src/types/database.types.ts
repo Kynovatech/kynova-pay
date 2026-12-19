@@ -46,7 +46,7 @@ export interface Database {
           user_id: string;
           currency: string;
           account_reference: string;
-          status: "ACTIVE" | "FROZEN" | "CLOSED";
+          status: "ACTIVE" | "FROZEN" | "SUSPENDED" | "RESTRICTED" | "CLOSED";
           created_at: string;
           updated_at: string;
         };
@@ -55,10 +55,31 @@ export interface Database {
           user_id: string;
           currency?: string;
           account_reference: string;
-          status?: "ACTIVE" | "FROZEN" | "CLOSED";
+          status?: "ACTIVE" | "FROZEN" | "SUSPENDED" | "RESTRICTED" | "CLOSED";
         };
         Update: {
-          status?: "ACTIVE" | "FROZEN" | "CLOSED";
+          status?: "ACTIVE" | "FROZEN" | "SUSPENDED" | "RESTRICTED" | "CLOSED";
+        };
+        Relationships: [];
+      };
+      wallet_balance_snapshots: {
+        Row: {
+          wallet_id: string;
+          currency: string;
+          available_minor: number;
+          pending_minor: number;
+          last_ledger_tx_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          wallet_id: string;
+          currency?: string;
+          available_minor?: number;
+          pending_minor?: number;
+        };
+        Update: {
+          available_minor?: number;
+          pending_minor?: number;
         };
         Relationships: [];
       };

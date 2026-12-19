@@ -1,4 +1,4 @@
-import { TransactionList } from "@/components/dashboard/transaction-list";
+import { TransactionHistoryClient } from "@/components/dashboard/transaction-history-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { transactionService } from "@/services/transaction.service";
 
@@ -15,7 +15,7 @@ export default async function TransactionsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <TransactionList transactions={transactions} />
+          <TransactionHistoryClient transactions={transactions} />
         </CardContent>
       </Card>
     </div>

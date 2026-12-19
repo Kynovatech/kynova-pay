@@ -26,18 +26,19 @@ import { cn } from "@/lib/utils";
 
 interface AppShellProps {
   workspaceLabel: string;
+  userName?: string;
   navItems: NavItem[];
   children: ReactNode;
 }
 
-export function AppShell({ workspaceLabel, navItems, children }: AppShellProps) {
+export function AppShell({ workspaceLabel, userName, navItems, children }: AppShellProps) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
-  const displayName = useSyncExternalStore(
+  const storedName = useSyncExternalStore(
     () => () => undefined,
     () => {
       try {
@@ -49,6 +50,7 @@ export function AppShell({ workspaceLabel, navItems, children }: AppShellProps) 
     },
     () => "Ibrahim Musa"
   );
+  const displayName = userName && userName.trim() ? userName.trim() : storedName;
 
   const initials = displayName
     .split(" ")

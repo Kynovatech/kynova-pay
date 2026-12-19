@@ -1,5 +1,4 @@
 # Reconciliation — Kynova Pay
 
-Once live payment partners are integrated:
-- A scheduled BullMQ reconciliation job will compare internal `ledger_transactions` against external PSP settlement reports.
-- Any variance (missing webhook, amount mismatch, duplicate reference) is flagged in `reconciliation_runs` for operations resolution before settlement release.
+- `reconciliation_records` tracks daily `expected_total_minor`, `settled_total_minor`, and `discrepancy_minor` per currency.
+- Global ledger integrity is verified by asserting `SUM(DEBIT) === SUM(CREDIT)` across `ledger_entries` and comparing `wallet_balance_snapshots` against `ledger_entries`.

@@ -57,63 +57,68 @@ export const authService: AuthService = {
   },
 
   async login(payload) {
-    if (appConfig.isDemoMode || !appConfig.supabase.isConfigured) {
+    if (process.env.NODE_ENV === "test" && appConfig.isDemoMode) {
       return {
         mode: "demo",
-        message: `Credentials validated for ${payload.identifier}. Configure Supabase credentials and set NEXT_PUBLIC_DEMO_MODE=false for live sessions.`,
+        message: `Credentials validated for ${payload.identifier}.`,
       };
     }
 
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      throw new Error("Supabase client is not configured.");
-    }
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email: payload.identifier.trim(),
-      password: payload.password,
+    const res = await fetch("/api/v1/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
     });
 
-    if (error) {
-      throw new Error("Invalid email or password.");
+    const data = (await res.json().catch(() => ({}))) as {
+      mode?: "demo" | "live";
+      message?: string;
+      error?: string;
+      user?: { fullName?: string };
+    };
+
+    if (!res.ok) {
+      throw new Error(data.error ?? "Invalid email or password.");
     }
 
-    return { mode: "live", message: "Signed in successfully." };
+    if (typeof window !== "undefined" && data.user?.fullName) {
+      try {
+        localStorage.setItem("kynova-user-name", data.user.fullName);
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    return { mode: data.mode ?? "live", message: data.message ?? "Signed in successfully." };
   },
 
   async register(payload) {
-    if (appConfig.isDemoMode || !appConfig.supabase.isConfigured) {
+    if (process.env.NODE_ENV === "test" && appConfig.isDemoMode) {
       return {
         mode: "demo",
         message: `Registration validated for ${payload.firstName} ${payload.lastName}.`,
       };
     }
 
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      throw new Error("Supabase client is not configured.");
-    }
-
-    const { error } = await supabase.auth.signUp({
-      email: payload.email.trim(),
-      password: payload.password,
-      options: {
-        emailRedirectTo: `${appConfig.appUrl}/auth/verify`,
-        data: {
-          first_name: payload.firstName.trim(),
-          last_name: payload.lastName.trim(),
-          phone_number: payload.phone.trim(),
-        },
-      },
+    const res = await fetch("/api/v1/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
     });
 
-    if (error) {
-      throw new Error(error.message);
+    const data = (await res.json().catch(() => ({}))) as {
+      mode?: "demo" | "live";
+      message?: string;
+      error?: string;
+    };
+
+    if (!res.ok) {
+      throw new Error(data.error ?? "Unable to create account.");
     }
 
     return {
-      mode: "live",
-      message: "Account created. Please check your email to verify your account.",
+      mode: data.mode ?? "live",
+      message: data.message ?? "Account created successfully.",
     };
   },
 

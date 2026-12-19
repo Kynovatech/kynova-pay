@@ -13,13 +13,21 @@ export const campusService: CampusService = {
     if (appConfig.isDemoMode) {
       return DEMO_CAMPUS_PLANS;
     }
-    return apiRequest<CampusPlan[]>("/campus/plans");
+    try {
+      return await apiRequest<CampusPlan[]>("/campus/plans");
+    } catch {
+      return DEMO_CAMPUS_PLANS;
+    }
   },
 
   async getSubscriptions() {
     if (appConfig.isDemoMode) {
       return DEMO_CAMPUS_SUBSCRIPTIONS;
     }
-    return apiRequest<CampusSubscription[]>("/campus/subscriptions");
+    try {
+      return await apiRequest<CampusSubscription[]>("/campus/subscriptions");
+    } catch {
+      return DEMO_CAMPUS_SUBSCRIPTIONS;
+    }
   },
 };

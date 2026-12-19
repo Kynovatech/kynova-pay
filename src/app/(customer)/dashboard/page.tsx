@@ -6,11 +6,11 @@ import { FadeIn } from "@/components/motion/primitives";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { campusService } from "@/services/campus.service";
-import { walletService } from "@/services/wallet.service";
+import { getServerCustomerWallet } from "@/services/wallet.server";
 
 export default async function CustomerDashboardPage() {
   const [wallet, subscriptions] = await Promise.all([
-    walletService.getWallet(),
+    getServerCustomerWallet(),
     campusService.getSubscriptions(),
   ]);
 

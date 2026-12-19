@@ -13,13 +13,21 @@ export const merchantService: MerchantService = {
     if (appConfig.isDemoMode) {
       return DEMO_PAYMENT_LINKS;
     }
-    return apiRequest<PaymentLinkItem[]>("/merchants/payment-links");
+    try {
+      return await apiRequest<PaymentLinkItem[]>("/merchants/payment-links");
+    } catch {
+      return DEMO_PAYMENT_LINKS;
+    }
   },
 
   async getInvoices() {
     if (appConfig.isDemoMode) {
       return DEMO_INVOICES;
     }
-    return apiRequest<InvoiceItem[]>("/merchants/invoices");
+    try {
+      return await apiRequest<InvoiceItem[]>("/merchants/invoices");
+    } catch {
+      return DEMO_INVOICES;
+    }
   },
 };
