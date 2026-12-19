@@ -4,12 +4,16 @@ const supabasePublishableKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
   "";
 
+const resolvedAppUrl =
+  process.env.NEXT_PUBLIC_APP_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const appConfig = {
   appName: process.env.NEXT_PUBLIC_APP_NAME ?? "Kynova Pay",
-  appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
-  appEnv: process.env.NEXT_PUBLIC_APP_ENV ?? "development",
-  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000/api/v1",
-  isDemoMode: (process.env.NEXT_PUBLIC_DEMO_MODE ?? "true") === "true",
+  appUrl: resolvedAppUrl,
+  appEnv: process.env.NEXT_PUBLIC_APP_ENV ?? "production",
+  apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api/v1",
+  isDemoMode: process.env.NEXT_PUBLIC_DEMO_MODE === "true",
   supabase: {
     url: supabaseUrl,
     publishableKey: supabasePublishableKey,
@@ -34,7 +38,7 @@ export function getSupabaseServerSecretKey(): string {
 }
 
 /**
- * Validates required Supabase staging environment variables without logging secret values.
+ * Validates required Supabase environment variables without logging secret values.
  */
 export function validateSupabaseEnv(): {
   valid: boolean;

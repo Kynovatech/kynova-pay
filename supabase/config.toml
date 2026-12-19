@@ -1,5 +1,5 @@
 # Supabase Project Configuration — Kynova Pay Staging
-project_id = "kynova-pay-staging"
+project_id = "evtuehcutdjonkfkhyud"
 
 [api]
 enabled = true
