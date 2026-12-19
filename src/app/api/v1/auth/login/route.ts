@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (appConfig.isDemoMode) {
+  if (appConfig.isDemoMode && !appConfig.supabase.isConfigured) {
     return NextResponse.json({
       mode: "demo",
       message: `Credentials validated for ${parsed.data.identifier}.`,
